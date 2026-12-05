@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Exchange</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Order book · Matching engine</p>
+      <h1>Mini Exchange</h1>
+      <p class="intro">A pretend market that runs in your browser. Bots trade with play money, and you can join in.</p>
+    </header>
+
+    <dl class="stats">
+      <div><dt>Last price</dt><dd id="last">-</dd></div>
+      <div><dt>Spread</dt><dd id="spread">-</dd></div>
+      <div><dt>Trades</dt><dd id="count">0</dd></div>
+    </dl>
+
+    <div class="panel">
+      <svg id="chart" viewBox="0 0 600 140" preserveAspectRatio="none" role="img" aria-label="Recent trade prices">
+        <polyline id="line" fill="none"/>
+      </svg>
+      <div class="controls">
+        <button id="toggle" type="button">Pause</button>
+        <button id="step" type="button" class="ghost">Step once</button>
+        <label>Speed <input id="speed" type="range" min="1" max="20" value="8"></label>
+      </div>
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Order book</h2>
+        <div class="head"><span>Price</span><span>Quantity</span></div>
+        <div id="asks"></div>
+        <div class="middle" id="middle"></div>
+        <div id="bids"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Place an order</h2>
+        <form id="form">
+          <label>Side
+            <select id="side"><option value="buy">Buy</option><option value="sell">Sell</option></select>
+          </label>
+          <label>Type
+            <select id="type"><option value="limit">Limit (my price or better)</option><option value="market">Market (trade now)</option></select>
+          </label>
+          <label>Price
+            <input id="price" type="number" min="0.01" step="0.01" value="100.00">
+          </label>
+          <label>Quantity
+            <input id="qty" type="number" min="1" step="1" value="10">
+          </label>
+          <button type="submit">Place order</button>
+        </form>
+        <p id="message" aria-live="polite"></p>
+        <h2>My waiting orders</h2>
+        <ul id="mine"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Latest trades</h2>
+        <ul id="tape"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="exchange.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
